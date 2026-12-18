@@ -1,0 +1,314 @@
+<title>Цифровой маркетинг за 15 минут</title>
+<meta name="claude:search" content="Интерактивный учебный модуль для студентов 1–2 курса: основы цифрового маркетинга. Главное меню, карточки каналов, анимированный ролик с озвучкой, инфографика воронки продаж с калькулятором CTR и конверсии, задание на выбор канала и тест из 7 вопросов. Похож на учебную интерактивную презентацию.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;700&display=swap">
+<style>
+/* Layout: one screen at a time, sticky top bar (menu / title), bottom bar (back / next). Mobile first. */
+:root{
+  --bg:#f2f5fb; --surface:#ffffff; --ink:#0f1f3d; --muted:#53617f; --line:#d5ddee;
+  --accent:#2349e0; --accent-ink:#ffffff; --mark:#ffd84d; --good:#157a4a; --good-bg:#e0f4e9; --bad:#b3261e; --bad-bg:#fbe4e2;
+  --display:'Unbounded','Arial Black',system-ui,sans-serif; --body:'Onest',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0b1428; --surface:#14213d; --ink:#eef2fb; --muted:#9fb0d3; --line:#2a3b61;
+  --accent:#6f8dff; --accent-ink:#0b1428; --mark:#ffd84d; --good:#5fd89b; --good-bg:#12382a; --bad:#ff8a80; --bad-bg:#3d1d1b; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0b1428; --surface:#14213d; --ink:#eef2fb; --muted:#9fb0d3; --line:#2a3b61;
+  --accent:#6f8dff; --accent-ink:#0b1428; --mark:#ffd84d; --good:#5fd89b; --good-bg:#12382a; --bad:#ff8a80; --bad-bg:#3d1d1b; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
+.wrap{max-width:720px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(1.7rem,7vw,2.6rem)} h2{font-size:clamp(1.3rem,5vw,1.8rem);margin-bottom:.6rem} h3{font-size:1.05rem}
+p{margin:.5rem 0}
+.hl{background:linear-gradient(transparent 55%,var(--mark) 55%);padding:0 .15em}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.crumb{font-size:.8rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.dots{display:flex;gap:6px}.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--accent)}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{background:var(--accent);color:var(--accent-ink);border:0;border-radius:10px;padding:12px 18px;font-weight:600;min-height:46px}
+a.btn,a.menu-btn{text-decoration:none;color:inherit}a.btn{display:inline-flex;align-items:center}.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:focus-visible,.card:focus-visible,.opt:focus-visible,.menu-btn:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.screen{display:none;padding-block:22px 28px}.screen.on{display:block;animation:in .35s ease-out}
+@keyframes in{from{transform:translateY(8px);opacity:.4}to{transform:none;opacity:1}}
+.bottom{display:flex;justify-content:space-between;gap:10px;padding:14px 0 calc(22px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:14px}
+.lead{font-size:1.1rem;color:var(--muted)}
+/* menu */
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:18px}
+.menu-btn{display:flex;align-items:center;gap:12px;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:14px;min-height:64px}
+.menu-btn:hover{border-color:var(--accent)}
+.menu-btn b{font-family:var(--display);font-size:.8rem;color:var(--accent);min-width:1.6em}
+.hero{padding-block:30px 6px}
+.kicker{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+/* channel cards */
+.cards{display:grid;gap:10px;margin-top:14px}
+.card{width:100%;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:14px 16px}
+.card[aria-expanded="true"]{border-color:var(--accent)}
+.card .t{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:600}
+.card .t span{font-family:var(--display);font-size:1rem}
+.card .more{display:none;margin-top:8px;color:var(--muted)}
+.card[aria-expanded="true"] .more{display:block}
+.card .plus{transition:transform .2s;color:var(--accent);font-size:1.4rem;line-height:1}
+.card[aria-expanded="true"] .plus{transform:rotate(45deg)}
+/* video */
+.stage{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:12px}
+.bars{display:grid;gap:8px}
+.bar{height:44px;border-radius:8px;background:var(--line);color:var(--ink);display:flex;align-items:center;padding:0 14px;font-weight:600;transition:all .5s;margin-inline:auto}
+.bar.on{background:var(--accent);color:var(--accent-ink);transform:scale(1.03)}
+.cap{min-height:5.2em;margin-top:12px;font-size:1.02rem}
+.prog{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:8px}.prog div{height:100%;width:0;background:var(--mark);transition:width .4s}
+/* funnel */
+.fun .bar{height:52px}
+.fun .bar small{margin-left:auto;font-weight:400;opacity:.85}
+.fun.run .bar{animation:grow .8s ease-out both}
+@keyframes grow{from{width:40%}}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+label{display:block;font-size:.9rem;color:var(--muted);margin-top:10px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.out{font-family:var(--display);font-size:1.5rem;color:var(--accent)}
+code,.f{font-family:ui-monospace,Menlo,monospace;font-size:.9rem;background:var(--bg);padding:2px 6px;border-radius:6px}
+/* task + quiz */
+.opts{display:grid;gap:8px;margin-top:12px}
+.opt{width:100%;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;min-height:48px}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.ok{background:var(--good-bg);border-color:var(--good);color:var(--ink)}
+.opt.no{background:var(--bad-bg);border-color:var(--bad)}
+.fb{margin-top:10px;font-weight:600;min-height:1.6em}.fb.ok{color:var(--good)}.fb.no{color:var(--bad)}
+.score{font-family:var(--display);font-size:2.4rem}
+.src{padding-left:1.2em}.src li{margin:.4rem 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="wrap">
+<div class="top"><button class="btn ghost" id="toMenu" type="button" hidden>В меню</button><span class="crumb" id="crumb">Цифровой маркетинг</span><div class="dots" id="dots" aria-hidden="true"></div></div>
+
+<section class="screen on" id="menu">
+  <div class="hero">
+    <div class="kicker">Интерактивный модуль · 1–2 курс</div>
+    <h1>Цифровой маркетинг <span class="hl">за 15 минут</span></h1>
+    <p class="lead">Как компании продвигают товары в интернете. Выбери раздел, посмотри ролик, реши задание и проверь себя.</p>
+    <div class="row"><button class="btn" id="voiceMenu" type="button">Включить озвучку</button><a class="btn ghost" href="#intro">Начать с введения</a></div>
+  </div>
+  <div class="menu-grid" id="menuGrid"><a class="menu-btn" href="#intro"><b>1</b><span>Введение</span></a><a class="menu-btn" href="#channels"><b>2</b><span>Пять каналов</span></a><a class="menu-btn" href="#video"><b>3</b><span>Ролик</span></a><a class="menu-btn" href="#funnel"><b>4</b><span>Воронка и метрики</span></a><a class="menu-btn" href="#task"><b>5</b><span>Определи канал</span></a><a class="menu-btn" href="#test"><b>6</b><span>Проверь себя</span></a><a class="menu-btn" href="#end"><b>7</b><span>Заключение и источники</span></a></div>
+</section>
+
+<section class="screen" id="intro">
+  <h2>Что такое цифровой маркетинг</h2>
+  <p class="lead">Это продвижение товаров и услуг через интернет: соцсети, поисковики, сайты, мессенджеры и электронную почту.</p>
+  <div class="panel"><h3>Чем он отличается от обычной рекламы</h3>
+    <ul><li>Рекламу можно показать именно тем, кому она интересна.</li><li>Результат измеряется в цифрах: сколько увидели, нажали, купили.</li><li>Бюджет можно менять в любой момент.</li></ul></div>
+  <div class="panel"><h3>Зачем это тебе</h3><p>Навыки пригодятся в любой профессии: от запуска своего проекта до работы в IT-компании.</p></div>
+</section>
+
+<section class="screen" id="channels">
+  <h2>Пять каналов</h2>
+  <p class="lead">Нажми на карточку, чтобы раскрыть описание.</p>
+  <div class="cards" id="cards"></div>
+</section>
+
+<section class="screen" id="video">
+  <h2>Как человек становится клиентом</h2>
+  <p class="lead">Анимированный ролик с озвучкой, около 50 секунд. Включи звук.</p>
+  <div class="stage"><div class="bars" id="vbars"></div><div class="cap" id="vcap">Нажми «Смотреть».</div><div class="prog"><div id="vprog"></div></div>
+    <div class="row"><button class="btn" id="vplay" type="button">Смотреть</button><button class="btn ghost" id="vstop" type="button">Сначала</button></div></div>
+</section>
+
+<section class="screen" id="funnel">
+  <h2>Воронка продаж</h2>
+  <p class="lead">На каждой ступени людей становится меньше, поэтому маркетологи измеряют переходы.</p>
+  <div class="panel"><div class="bars fun" id="fbars"></div></div>
+  <div class="panel"><h3>Три главные метрики</h3>
+    <p><b>Охват</b>: сколько людей увидели рекламу.</p>
+    <p><b>CTR</b>: доля нажавших от числа показов. <span class="f">клики ÷ показы × 100%</span></p>
+    <p><b>Конверсия</b>: доля тех, кто совершил нужное действие. <span class="f">действия ÷ клики × 100%</span></p></div>
+  <div class="panel"><h3>Посчитай сам</h3>
+    <label for="imp">Показы рекламы: <b id="impV">1000</b></label><input id="imp" type="range" min="100" max="10000" step="100" value="1000">
+    <label for="clk">Клики: <b id="clkV">50</b></label><input id="clk" type="range" min="0" max="1000" step="1" value="50">
+    <label for="buy">Покупки: <b id="buyV">5</b></label><input id="buy" type="range" min="0" max="200" step="1" value="5">
+    <div class="metrics" style="margin-top:12px"><div>CTR<div class="out" id="ctr">5%</div></div><div>Конверсия из кликов<div class="out" id="cvr">10%</div></div></div></div>
+</section>
+
+<section class="screen" id="task">
+  <h2>Определи канал</h2>
+  <p class="lead">Ситуация <b id="tN">1</b> из 4.</p>
+  <div class="panel"><p id="tQ"></p></div>
+  <div class="opts" id="tOpts"></div><div class="fb" id="tFb" aria-live="polite"></div>
+  <div class="row"><button class="btn" id="tNext" type="button" hidden>Дальше</button></div>
+</section>
+
+<section class="screen" id="test">
+  <h2>Итоговый тест</h2>
+  <p class="lead" id="qN"></p>
+  <div id="qBox"></div>
+</section>
+
+<section class="screen" id="end">
+  <h2>Заключение</h2>
+  <ul><li>Цифровой маркетинг — продвижение через интернет, где результат можно измерить.</li><li>Основные каналы: SMM, SEO, контекстная реклама, email и контент-маркетинг.</li><li>Воронка продаж: внимание, интерес, решение, действие.</li><li>Метрики (охват, CTR, конверсия) показывают, что работает.</li></ul>
+  <div class="panel"><h3>Источники</h3>
+    <p style="font-size:.9rem;color:var(--muted)">Дата обращения: 18.12.2026.</p>
+    <ol class="src">
+      <li>Котлер Ф., Келлер К. Л. Маркетинг-менеджмент. «Питер».</li>
+      <li>Котлер Ф., Картаджайя Х., Сетиаван А. Маркетинг 4.0: от традиционного к цифровому. «Манн, Иванов и Фербер».</li>
+      <li>Google Skillshop. Курс «Основы цифрового маркетинга». skillshop.withgoogle.com</li>
+      <li>HubSpot Academy. Курсы по digital-маркетингу. academy.hubspot.com</li>
+      <li>Справочный центр Genially. help.genial.ly</li>
+      <li>Иллюстрации и иконки: собственная графика модуля.</li></ol></div>
+</section>
+
+<div class="bottom"><button class="btn ghost" id="back" type="button" style="visibility:hidden">Назад</button><button class="btn" id="next" type="button">Далее</button></div>
+</div>
+
+<script>
+(function(){
+window.addEventListener('error',function(e){var b=document.createElement('div');b.style.cssText='background:#b3261e;color:#fff;padding:10px 14px;font-size:14px';b.textContent='Ошибка модуля: '+e.message;document.body.insertBefore(b,document.body.firstChild)});
+var S=[
+ {id:'menu',t:'Главная',n:'Меню'},{id:'intro',t:'Введение',n:'Введение'},{id:'channels',t:'Каналы',n:'Пять каналов'},
+ {id:'video',t:'Видео',n:'Ролик'},{id:'funnel',t:'Инфографика',n:'Воронка и метрики'},{id:'task',t:'Задание',n:'Определи канал'},
+ {id:'test',t:'Тест',n:'Проверь себя'},{id:'end',t:'Источники',n:'Заключение и источники'}];
+var $=function(i){return document.getElementById(i)};
+var cur=0;
+
+/* navigation */
+var dots=$('dots');S.forEach(function(){dots.appendChild(document.createElement('i'))});
+document.addEventListener('click',function(e){var g=e.target.closest('[data-go]');if(g){location.hash=g.getAttribute('data-go')}});
+function show(){
+  var id=(location.hash||'#menu').slice(1);var idx=S.findIndex(function(s){return s.id===id});if(idx<0)idx=0;cur=idx;
+  S.forEach(function(s,i){$(s.id).classList.toggle('on',i===idx)});
+  [].forEach.call(dots.children,function(d,i){d.classList.toggle('on',i===idx)});
+  $('crumb').textContent=idx===0?'Цифровой маркетинг':S[idx].n;
+  $('toMenu').hidden=idx===0;$('back').style.visibility=idx===0?'hidden':'visible';
+  $('next').textContent=idx===S.length-1?'В меню':'Далее';
+  stopVideo();stopSpeech();window.scrollTo(0,0);
+  if(S[idx].id==='funnel'){var f=$('fbars');f.classList.remove('run');void f.offsetWidth;f.classList.add('run')}
+  if(S[idx].id==='task')taskInit();
+  if(S[idx].id==='test')quizInit();
+}
+$('toMenu').onclick=function(){location.hash='menu'};
+$('back').onclick=function(){location.hash=S[Math.max(0,cur-1)].id};
+$('next').onclick=function(){location.hash=S[(cur+1)%S.length].id};
+window.addEventListener('hashchange',show);
+
+/* speech (synthetic voice; works only where the browser provides it) */
+var hasTTS='speechSynthesis' in window;
+function say(txt,onend){if(!hasTTS)return;try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(txt);u.lang='ru-RU';u.rate=1;if(onend)u.onend=onend;speechSynthesis.speak(u)}catch(e){}}
+var voiceOn=false;
+function stopSpeech(){voiceOn=false;if(hasTTS){try{speechSynthesis.cancel()}catch(e){}}$('voiceMenu').textContent='Включить озвучку'}
+$('voiceMenu').onclick=function(){
+  if(!hasTTS){$('voiceMenu').textContent='Озвучка недоступна в этом браузере';return}
+  voiceOn=!voiceOn;
+  if(voiceOn){say('Привет! Это интерактивный модуль «Цифровой маркетинг за 15 минут». Здесь ты узнаешь, как компании продвигают товары в интернете: от соцсетей до рассылок. Выбери раздел в меню, посмотри видео, реши задание и проверь себя в тесте. Начнём!');this.textContent='Выключить озвучку'}
+  else{stopSpeech()}};
+
+/* channel cards */
+var CH=[
+ ['SMM (соцсети)','Продвижение через Instagram, TikTok, Telegram. Цель: привлечь внимание и выстроить общение с аудиторией.'],
+ ['SEO','Настройка сайта так, чтобы он оказывался в верхних строках поисковой выдачи. Работает долго, зато бесплатный трафик стабильный.'],
+ ['Контекстная реклама','Объявления, которые видят люди, ищущие конкретный товар. Платишь за клики или показы.'],
+ ['Email-маркетинг','Рассылки клиентам с новостями и персональными предложениями.'],
+ ['Контент-маркетинг','Полезные статьи, видео и посты, которые привлекают аудиторию и вызывают доверие к бренду.']];
+var cw=$('cards');
+CH.forEach(function(c,i){var b=document.createElement('button');b.type='button';b.className='card';b.setAttribute('aria-expanded','false');
+  b.innerHTML='<div class="t"><span>'+(i+1)+'. '+c[0]+'</span><i class="plus">+</i></div><div class="more">'+c[1]+'</div>';
+  b.onclick=function(){var o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',o?'false':'true')};cw.appendChild(b)});
+
+/* video scene */
+var FUN=['Внимание','Интерес','Решение','Действие'];
+function bars(el,w){el.innerHTML='';FUN.forEach(function(n,i){var d=document.createElement('div');d.className='bar';d.style.width=w[i]+'%';d.innerHTML=n;el.appendChild(d)})}
+bars($('vbars'),[100,78,56,36]);
+var VS=[
+ {on:0,t:'Представь, что ты решил купить наушники. Сначала ты видишь рекламу в соцсетях. Это внимание.'},
+ {on:1,t:'Потом заходишь на сайт и читаешь отзывы. Это интерес.'},
+ {on:2,t:'Сравниваешь цены и выбираешь. Это решение.'},
+ {on:3,t:'И наконец нажимаешь «Купить». Это действие. Так выглядит воронка продаж.'},
+ {on:-1,t:'Маркетологи следят за каждым шагом: сколько людей увидели рекламу, сколько нажали и сколько купили. Цифровой маркетинг — это не угадывание, а работа с цифрами.'}];
+var vt=null,vi=0,playing=false;
+function scene(i){
+  if(!playing)return;
+  if(i>=VS.length){stopVideo();$('vcap').textContent='Конец. Нажми «Смотреть», чтобы повторить, или перейди к инфографике.';$('vprog').style.width='100%';return}
+  vi=i;var s=VS[i];
+  [].forEach.call($('vbars').children,function(b,k){b.classList.toggle('on',k===s.on)});
+  $('vcap').textContent=s.t;$('vprog').style.width=((i+1)/VS.length*100)+'%';
+  if(voiceOn||true)say(s.t);
+  vt=setTimeout(function(){scene(i+1)},Math.max(4200,s.t.length*72+800));
+}
+function stopVideo(){playing=false;clearTimeout(vt);[].forEach.call($('vbars').children,function(b){b.classList.remove('on')});$('vplay').textContent='Смотреть'}
+$('vplay').onclick=function(){if(playing){stopVideo();stopSpeech();return}playing=true;this.textContent='Пауза';scene(0)};
+$('vstop').onclick=function(){stopVideo();stopSpeech();$('vprog').style.width='0';$('vcap').textContent='Нажми «Смотреть».'};
+
+/* funnel + calculator */
+var fb=$('fbars');
+[['Внимание','100%'],['Интерес','70%'],['Решение','45%'],['Действие','25%']].forEach(function(r,i){
+  var d=document.createElement('div');d.className='bar on';d.style.width=[100,72,48,30][i]+'%';d.innerHTML=r[0]+'<small>'+(['видят рекламу','читают, сравнивают','выбирают продукт','покупают'])[i]+'</small>';fb.appendChild(d)});
+var imp=$('imp'),clk=$('clk'),buy=$('buy');
+function calc(){
+  var I=+imp.value;clk.max=I;if(+clk.value>I)clk.value=I;var C=+clk.value;buy.max=Math.max(C,0);if(+buy.value>C)buy.value=C;var B=+buy.value;
+  $('impV').textContent=I;$('clkV').textContent=C;$('buyV').textContent=B;
+  var a=I?C/I*100:0,b=C?B/C*100:0;
+  $('ctr').textContent=(Math.round(a*10)/10)+'%';$('cvr').textContent=(Math.round(b*10)/10)+'%'}
+[imp,clk,buy].forEach(function(e){e.oninput=calc});calc();
+
+/* task */
+var T=[
+ ['Кофейня хочет, чтобы жители района увидели её новое меню и обсуждали его в комментариях.',0],
+ ['Магазин хочет показывать объявление всем, кто вводит в поиске «купить наушники».',2],
+ ['Онлайн-школа хочет напомнить студентам, что завтра начинается новый курс.',3],
+ ['Блог о путешествиях хочет, чтобы его статьи появлялись в поиске по запросу «что посмотреть в Алматы».',1]];
+var ti=0,tScore=0,tDone=false;
+function taskInit(){ti=0;tScore=0;taskShow()}
+function taskShow(){
+  tDone=false;$('tN').textContent=ti+1;$('tQ').textContent=T[ti][0];$('tFb').textContent='';$('tFb').className='fb';$('tNext').hidden=true;
+  var o=$('tOpts');o.innerHTML='';
+  CH.forEach(function(c,k){var b=document.createElement('button');b.type='button';b.className='opt';b.textContent=c[0];
+    b.onclick=function(){if(tDone)return;tDone=true;var right=T[ti][1];
+      [].forEach.call(o.children,function(x,j){x.disabled=true;if(j===right)x.classList.add('ok')});
+      if(k===right){tScore++;$('tFb').textContent='Верно!';$('tFb').className='fb ok'}
+      else{b.classList.add('no');$('tFb').textContent='Подумай ещё раз. Правильный ответ: '+CH[right][0]+'.';$('tFb').className='fb no'}
+      $('tNext').hidden=false;$('tNext').textContent=ti<T.length-1?'Дальше':'Результат'}
+    o.appendChild(b)})}
+$('tNext').onclick=function(){
+  if(ti<T.length-1){ti++;taskShow()}
+  else{$('tQ').textContent='Готово! Правильных ответов: '+tScore+' из '+T.length+'.';$('tOpts').innerHTML='';$('tFb').textContent='';$('tNext').hidden=true;$('tN').textContent=T.length;
+    var r=document.createElement('button');r.type='button';r.className='btn';r.textContent='К тесту';r.onclick=function(){location.hash='test'};$('tOpts').appendChild(r)}};
+
+/* quiz */
+var Q=[
+ ['Что такое цифровой маркетинг?',['печать листовок','продвижение товаров и услуг через интернет','продажа компьютеров','ремонт сайтов'],1],
+ ['Какой канал настраивает сайт так, чтобы он был в верхних строках поиска?',['SMM','SEO','email-маркетинг','офлайн-реклама'],1],
+ ['Что показывает метрика CTR?',['число подписчиков','стоимость рекламы','долю нажавших от числа показов','скорость сайта'],2],
+ ['Реклама показана 2000 раз, кликнули 100 человек. Чему равен CTR?',['2%','5%','10%','50%'],1],
+ ['Какая ступень воронки продаж идёт первой?',['решение','действие','интерес','внимание'],3],
+ ['Какой канал подходит, чтобы напомнить существующим клиентам о скидке?',['email-маркетинг','SEO','наружная реклама','PR'],0],
+ ['Что такое конверсия?',['число показов','доля посетителей, совершивших нужное действие','цена клика','название соцсети'],1]];
+var qi=0,qs=0;
+function quizInit(){qi=0;qs=0;quizShow()}
+function quizShow(){
+  var q=Q[qi],box=$('qBox');$('qN').textContent='Вопрос '+(qi+1)+' из '+Q.length;
+  box.innerHTML='';var p=document.createElement('div');p.className='panel';p.innerHTML='<h3></h3>';p.firstChild.textContent=q[0];box.appendChild(p);
+  var o=document.createElement('div');o.className='opts';box.appendChild(o);
+  var fb=document.createElement('div');fb.className='fb';fb.setAttribute('aria-live','polite');box.appendChild(fb);
+  var nx=document.createElement('button');nx.type='button';nx.className='btn';nx.hidden=true;nx.textContent=qi<Q.length-1?'Дальше':'Результат';
+  var row=document.createElement('div');row.className='row';row.appendChild(nx);box.appendChild(row);
+  var done=false;
+  q[1].forEach(function(t,k){var b=document.createElement('button');b.type='button';b.className='opt';b.textContent=t;
+    b.onclick=function(){if(done)return;done=true;
+      [].forEach.call(o.children,function(x,j){x.disabled=true;if(j===q[2])x.classList.add('ok')});
+      if(k===q[2]){qs++;fb.textContent='Верно!';fb.className='fb ok'}else{b.classList.add('no');fb.textContent='Неверно. Правильный ответ выделен.';fb.className='fb no'}
+      nx.hidden=false};
+    o.appendChild(b)});
+  nx.onclick=function(){if(qi<Q.length-1){qi++;quizShow()}else{quizEnd()}};
+}
+function quizEnd(){
+  var msg=qs>=6?'Отлично, ты разобрался!':qs>=4?'Хорошо, перечитай каналы.':'Вернись к разделу «Каналы» и попробуй ещё раз.';
+  $('qN').textContent='Результат';
+  $('qBox').innerHTML='<div class="panel"><div class="score">'+qs+' из '+Q.length+'</div><p>'+msg+'</p><div class="row"><button class="btn" type="button" id="again">Пройти заново</button><button class="btn ghost" type="button" data-go="channels">К каналам</button></div></div>';
+  $('again').onclick=quizInit}
+
+show();
+})();
+</script>
